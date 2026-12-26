@@ -10,6 +10,9 @@ import (
 	"io/fs"
 )
 
+// EmbeddedAssets reports whether dist.zip is compiled into this binary.
+const EmbeddedAssets = true
+
 // distZip is the built frontend (backend/internal/web/embed after
 // `npm run build`), zipped and committed so an importer gets the UI without a
 // Node toolchain and without depending on internal/web's go:embed of an

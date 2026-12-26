@@ -7,6 +7,9 @@ import (
 	"io/fs"
 )
 
+// EmbeddedAssets reports whether dist.zip is compiled into this binary.
+const EmbeddedAssets = false
+
 // ErrNoAssets is returned when fbembed is built with -tags fbembed_external_assets
 // and the caller did not supply Options.Assets.
 var ErrNoAssets = errors.New("fbembed: frontend assets are not embedded; pass Options.Assets")
