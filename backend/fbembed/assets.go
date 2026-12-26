@@ -1,3 +1,5 @@
+//go:build !fbembed_external_assets
+
 package fbembed
 
 import (

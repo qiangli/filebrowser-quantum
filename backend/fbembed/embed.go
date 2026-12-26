@@ -27,6 +27,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io/fs"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -82,6 +83,11 @@ type Options struct {
 
 	// Title is the page/app title. Defaults to "Files".
 	Title string
+
+	// Assets optionally overrides the embedded frontend dist.zip FS (for
+	// example when built with -tags fbembed_external_assets). When nil, New
+	// uses the built-in asset source.
+	Assets fs.FS
 }
 
 var (
@@ -178,11 +184,13 @@ func New(opts Options) (handler http.Handler, closer func() error, err error) {
 		indexing.Initialize(source, false, isNewDb)
 	}
 
-	assets, err := assetsSource()
-	if err != nil {
-		closeIndex()
-		closeState()
-		return nil, nil, err
+	assets := opts.Assets
+	if assets == nil {
+		if assets, err = assetsSource(); err != nil {
+			closeIndex()
+			closeState()
+			return nil, nil, err
+		}
 	}
 	fileutils.InitAssetFS(assets, true)
 	if err := preview.StartPreviewGenerator(opts.ImageProcessors, settings.Config.Server.CacheDir); err != nil {
